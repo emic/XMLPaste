@@ -42,7 +42,7 @@ The end of support date for this software is the same as the EOL date of FileMak
 System Requirements
 -----
 - macOS version   : macOS Sequoia 15 or macOS Tahoe 26
-- Windows version : Windows 11 Version 23H2 or later
+- Windows version : Windows 11 Version 24H2 or later
 
 
 Download

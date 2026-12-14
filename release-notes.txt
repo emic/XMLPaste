@@ -2,7 +2,7 @@ XMLPaste
 (c) 2019-2026 Emic Corporation <https://www.emic.co.jp/>
 This software is distributed under the MIT License.
 
-Version: 1.2.1-dev (in development)
+Version: 1.3.0-dev (in development)
 - Built with Go 1.27.
 - [INFO] Drop support for Claris FileMaker Pro 2024.
 - [INFO] Drop support for macOS Sonoma 14.

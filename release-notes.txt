@@ -5,6 +5,7 @@ This software is distributed under the MIT License.
 Version: 1.3.0-dev (in development)
 - Add support for macOS 27 Golden Gate.
 - Built with Go 1.27.
+- Fix the "-p" option modifying the contents of CDATA sections.
 - [INFO] Drop support for Claris FileMaker Pro 2024.
 - [INFO] Drop support for macOS Sonoma 14.
 - [INFO] Drop support for Windows 11 Version 23H2.

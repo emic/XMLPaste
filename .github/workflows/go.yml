@@ -24,6 +24,8 @@ jobs:
 
     - uses: flatt-security/setup-takumi-guard-golang@02545d3425218766aac4dca114dcc3f6eaa0df4a # v1.3.0
 
+    - run: go test ./...
+
     - shell: bash
       run: grep "^VERSION=" < Makefile | sed -e "s/VERSION/xmlpaste_version/g" >> "$GITHUB_ENV"
 

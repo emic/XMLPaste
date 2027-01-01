@@ -128,8 +128,15 @@ func (c *cli) Run(args []string) int {
 }
 
 func formatXML(str string) (string, error) {
+	// Replace CDATA sections with placeholders to keep their contents unchanged.
+	// The placeholder is not valid XML, so it never appears outside CDATA sections.
+	const placeholder = "<!xmlpaste-cdata>"
+	cdata := regexp.MustCompile(`(?s)<!\[CDATA\[.*?\]\]>`)
+	sections := cdata.FindAllString(str, -1)
+	src := cdata.ReplaceAllLiteralString(str, placeholder)
+
 	re := regexp.MustCompile(`>\s+<`)
-	src := re.ReplaceAllString(str, "><")
+	src = re.ReplaceAllString(src, "><")
 	reg := regexp.MustCompile(`<([/!]?)([^>]+?)(/?)>`)
 
 	newLine := "\n"
@@ -137,7 +144,17 @@ func formatXML(str string) (string, error) {
 		newLine = "\r\n"
 	}
 
-	return (reg.ReplaceAllStringFunc(src, replace(newLine))), nil
+	parts := strings.Split(reg.ReplaceAllStringFunc(src, replace(newLine)), placeholder)
+
+	var dst strings.Builder
+	for i, part := range parts {
+		dst.WriteString(part)
+		if i < len(sections) {
+			dst.WriteString(sections[i])
+		}
+	}
+
+	return dst.String(), nil
 }
 
 func replace(newLine string) func(string) string {
